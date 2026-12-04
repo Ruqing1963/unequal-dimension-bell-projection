@@ -1,0 +1,402 @@
+% Comment on Phys. Rev. A 109, 012217 (2024), prepared for submission to Physical Review A
+% (article type "Comment", limit 3500 words).
+%
+% NOTE BEFORE SUBMISSION: equation and proposition numbers of Ref. [1] quoted below follow
+% arXiv:2308.10607v2. Check every "[1, Eq. (n)]" against the version of record and adjust
+% if the numbering differs.
+\documentclass[aps,pra,reprint,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[2]{\lvert #1\rangle\langle #2\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\dA}{d_A}
+\newcommand{\dB}{d_B}
+\newcommand{\wA}{\omega_A}
+\newcommand{\wB}{\omega_B}
+\newcommand{\PiB}{\Pi_{\mathrm{Bell}}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cC}{\mathcal{T}_{C}}
+\newcommand{\cS}{\mathcal{T}_{S}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\phib}[2]{\phi^{#1#2}}
+\DeclareMathOperator{\spn}{span}
+
+\begin{document}
+
+\title{Comment on ``Bound entangled Bell diagonal states of unequal local dimensions, and their witnesses''}
+
+\author{Ruqing Chen}
+\email{ruqing@hotmail.com}
+\affiliation{Independent Researcher, Montreal, Quebec, Canada}
+
+\date{\today}
+
+\begin{abstract}
+Proposition~1 of Moerland, Wyderka, Kampermann, and Bru\ss{} [Phys.\ Rev.\ A \textbf{109},
+012217 (2024)] states that, for local dimensions $\dA<\dB$, an average over $\dA\dB$ local
+unitaries equals the projection onto the generalized Bell basis, so that this projection
+cannot create entanglement. We show that both parts of the statement fail for every
+$\dA<\dB$. The local average is an LOCC channel, but it is not the Bell projection. The
+Bell projection itself is entangling: it maps a pure product state to a state whose
+partial transpose has the eigenvalue $-1/(4\dA)$. Because the Bell projection is the only
+positive trace-preserving map that outputs Bell-diagonal states and leaves the Bell states
+unchanged, the property cannot be restored by choosing other local operations. The bound
+entangled states and the entanglement witnesses constructed in the paper do not rely on
+Proposition~1 and remain valid.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For two $d$-level systems, averaging over the local unitaries
+$X^\mu Z^\nu\otimes X^\mu Z^{-\nu}$ maps every state to its Bell-diagonal part. This
+\emph{twirl} is a mixture of local unitaries, so it cannot create entanglement, and
+entanglement of the Bell-diagonal part certifies entanglement of the original
+state~\cite{BDSW96,PH24}. In Ref.~\cite{MWKB24}, Moerland, Wyderka, Kampermann, and Bru\ss{}
+introduce generalized Bell-diagonal states on $\mathbb{C}^{\dA}\otimes\mathbb{C}^{\dB}$ with
+$\dA<\dB$ and state, as their Proposition~1, that the twirl property carries over: a
+certain average $\Phi_1$ over $\dA\dB$ local unitaries \cite[Eq.~(19)]{MWKB24} coincides with the
+projection $\PiB$ onto the generalized Bell basis \cite[Eq.~(20)]{MWKB24}, so that this projection is
+non-entangling also if $\dA<\dB$.
+
+In this Comment we show that Proposition~1 is incorrect for every pair $\dA<\dB$, in both of
+its parts: (i) $\Phi_1\neq\PiB$, and (ii) $\PiB$ is entangling. We further show that (iii)
+no LOCC, separable, or PPT-preserving channel can play the role of $\PiB$, and (iv) we list
+which statements of Ref.~\cite{MWKB24} are affected. The main results of
+Ref.~\cite{MWKB24}, namely the bound entangled Bell-diagonal states of unequal local
+dimensions and their witnesses, are not affected. All statements below are proved
+analytically; the decisive ones are, in addition, checked in exact rational arithmetic by
+a script that is publicly available~\cite{code}.
+
+\section{Setting}
+
+We follow the conventions of Ref.~\cite{MWKB24}. Let $2\le\dA\le\dB$, let $X_S$ and $Z_S$ be
+the shift and clock operators on $\mathbb{C}^{d_S}$ ($S=A,B$), $\omega_S=e^{2\pi\mathrm{i}/d_S}$,
+and $i\oplus\beta=(i+\beta)\bmod\dB$. The generalized Bell states are
+\begin{equation}\label{eq:bell}
+\ket{\phib\alpha\beta}=(Z_A^{\alpha}\otimes X_B^{\beta})\ket{\phib00}
+=\frac{1}{\sqrt{\dA}}\sum_{i=0}^{\dA-1}\wA^{\alpha i}\ket{i,i\oplus\beta},
+\end{equation}
+with $0\le\alpha<\dA$, $0\le\beta<\dB$. They form an orthonormal basis, and
+\begin{equation}\label{eq:Pi}
+\PiB(\rho)=\sum_{\alpha,\beta}\bra{\phib\alpha\beta}\rho\ket{\phib\alpha\beta}\,
+\ketbra{\phib\alpha\beta}{\phib\alpha\beta}
+\end{equation}
+is the right-hand side of \cite[Eq.~(20)]{MWKB24} at $q=1$. For fixed $\beta$ the states
+$\ket{\phib\alpha\beta}$ span the block $V_\beta=\spn\{\ket{i,i\oplus\beta}\}_{i<\dA}$, and
+$\mathcal{H}=\bigoplus_\beta V_\beta$; let $P_\beta$ denote the projector onto $V_\beta$.
+
+Reference~\cite{MWKB24} uses the modified clock $\tilde Z\ket{i}_A=\wB^{\,i}\ket{i}_A$ and
+the local unitaries $T(\mu,\nu)=X_A^{\mu}\tilde Z^{\nu}\otimes X_B^{\mu}Z_B^{-\nu}$
+\cite[Eqs.~(15), (16)]{MWKB24}. We write $T(\mu,\nu)=S^{\mu}D^{\nu}$ with
+\begin{equation}\label{eq:SD}
+S=X_A\otimes X_B,\qquad D=\tilde Z\otimes Z_B^{-1}.
+\end{equation}
+Since $D\ket{i,j}=\wB^{\,i-j}\ket{i,j}$, $D$ acts on $V_\beta$ as the scalar $\wB^{-\beta}$.
+The operator that permutes the vectors of each block cyclically is not $S$ but the
+\emph{block-cyclic shift}
+\begin{equation}\label{eq:C}
+C\ket{i,j}=\begin{cases}\ket{i+1,\,j\oplus1}, & i<\dA-1,\\
+\ket{0,\,j\oplus(1-\dA)}, & i=\dA-1.\end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:CD}
+(a) $C$ and $D$ commute, and
+$C\ket{\phib\alpha\beta}=\wA^{-\alpha}\ket{\phib\alpha\beta}$,
+$D\ket{\phib\alpha\beta}=\wB^{-\beta}\ket{\phib\alpha\beta}$.
+(b) $\PiB=\cC\circ\cP$, where
+$\cP(\rho)=\sum_\beta P_\beta\rho P_\beta=\dB^{-1}\sum_{\nu}D^{\nu}\rho D^{-\nu}$ and
+$\cC(\rho)=\dA^{-1}\sum_{\mu}C^{\mu}\rho C^{-\mu}$.
+(c) $C=S$ if $\dA=\dB$; if $\dA<\dB$, $C$ is not of the form $U\otimes V$.
+\end{lemma}
+
+\begin{proof}
+(a) Both operators leave each $V_\beta$ invariant; $D$ is a scalar there, and $C$ is the
+cyclic shift of the $\dA$ basis vectors of $V_\beta$, whose eigenvectors are the Fourier
+vectors \eqref{eq:bell}. (b) The average over the abelian group $\{C^\mu D^\nu\}$ is the
+pinching onto its joint eigenbasis, which by (a) is the Bell basis. (c) For $\dA=\dB$ the
+second line of \eqref{eq:C} reads $\ket{0,j\oplus1}$. If $\dA<\dB$ and $C=U\otimes V$, the
+first line gives $V\ket j\propto\ket{j\oplus1}$ and the second
+$V\ket j\propto\ket{j\oplus(1-\dA)}$, which requires $\dB\mid\dA$, a contradiction.
+\end{proof}
+
+In particular, the correct Fourier form of a Bell-diagonal state, which replaces
+\cite[Eq.~(17)]{MWKB24}, is
+\begin{equation}\label{eq:fourier}
+\sum_{\alpha,\beta}p_{\alpha\beta}\ketbra{\phib\alpha\beta}{\phib\alpha\beta}
+=\frac{1}{\dA\dB}\sum_{\mu,\nu}\lambda_{\mu\nu}\,C^\mu D^\nu ,
+\end{equation}
+with the coefficients $\lambda_{\mu\nu}$ of \cite[Eqs.~(12), (13)]{MWKB24}. With $S^\mu D^\nu$ in place of $C^\mu D^\nu$,
+as in \cite[Eq.~(17)]{MWKB24}, the right-hand side is not even Hermitian for $\dA<\dB$: for
+$p_{\alpha\beta}=\delta_{\alpha0}\delta_{\beta0}$ it equals $\dA^{-1}\sum_{\mu}S^\mu P_0$,
+whose $\mu=1$ term contains $\ketbra{0,\dA}{\dA-1,\dA-1}$ without its adjoint.
+
+\section{The local average is not the Bell projection}
+
+Reference~\cite{MWKB24} defines the channel \cite[Eq.~(19)]{MWKB24}
+\begin{equation}\label{eq:Phi}
+\Phi_q(\rho)=(1-q)\rho+\frac{q}{\dA\dB}\sum_{\mu,\nu}T(\mu,\nu)\,\rho\,T(\mu,\nu)^\dagger
+\end{equation}
+and derives $\Phi_q=(1-q)\,\mathrm{id}+q\PiB$ from the commutation relation
+$\tilde Z^{\nu}X_A^{\mu}=\wB^{\mu\nu}X_A^{\mu}\tilde Z^{\nu}$ of
+\cite[Eq.~(21)]{MWKB24}. For $\dA<\dB$
+this relation fails at the boundary: $\tilde ZX_A\ket{\dA-1}=\ket0$, whereas
+$\wB X_A\tilde Z\ket{\dA-1}=\wB^{\,\dA}\ket0$, so that
+\begin{equation}\label{eq:mismatch}
+\tilde Z X_A=\wB\,X_A\tilde Z\bigl[\id+(\wB^{-\dA}-1)\ketbra{\dA-1}{\dA-1}\bigr].
+\end{equation}
+The reason is that $X_A$ wraps around modulo $\dA$, whereas the phases of $\tilde Z$ are
+defined modulo $\dB$.
+
+\begin{proposition}\label{prop:phi}
+$\Phi_1=\cS\circ\cP$ with $\cS(\rho)=\dA^{-1}\sum_{\mu<\dA}S^\mu\rho S^{-\mu}$; every $\Phi_q$
+is a mixture of local unitaries and hence LOCC. If $\dA<\dB$, then
+\begin{equation}\label{eq:fid}
+\bra{\phib00}\Phi_1\bigl(\ketbra{\phib00}{\phib00}\bigr)\ket{\phib00}
+=\frac{(\dA+1)(2\dA+1)}{6\dA^{2}}<1,
+\end{equation}
+so $\Phi_1\neq\PiB$. For $\dA=\dB$, $\Phi_1=\PiB$.
+\end{proposition}
+
+\begin{proof}
+The sum over $\nu$ in $\Phi_1$ is $\cP$, and the remaining sum over $\mu$ is $\cS$. Since
+$\ket{\phib00}\in V_0$ is invariant under $\cP$, the left-hand side of \eqref{eq:fid} is
+$\dA^{-1}\sum_{\mu<\dA}|\bra{\phib00}S^\mu\ket{\phib00}|^2$. For $0\le\mu<\dA$ the vector
+$S^\mu\ket{i,i}$ is again of the form $\ket{k,k}$ if and only if $i+\mu<\dA$ (when
+$\dA<\dB$), so $\bra{\phib00}S^\mu\ket{\phib00}=(\dA-\mu)/\dA$, and
+$\dA^{-3}\sum_{m=1}^{\dA}m^2$ gives \eqref{eq:fid}. For $\dA=\dB$, $S=C$ by
+Lemma~\ref{lem:CD}(c), and $\Phi_1=\cC\circ\cP=\PiB$.
+\end{proof}
+
+For example, in $2\times3$ the Bell state $\ket{\phib00}$ is mapped to a state with fidelity
+$5/8$. The two halves of Proposition~1 of Ref.~\cite{MWKB24} thus refer to two different
+maps: $\Phi_1$ is non-entangling but does not produce Bell-diagonal states, while $\PiB$
+produces Bell-diagonal states but, as we show next, is entangling.
+
+\section{The Bell projection is entangling}
+
+\paragraph*{The $2\times3$ case.}
+Let $\ket\psi=\tfrac12(\ket0+\ket1)\otimes(\ket0+\ket1)$. The Bell states are
+$\ket{\phib\alpha\beta}=(\ket{0,\beta}+(-1)^\alpha\ket{1,\beta\oplus1})/\sqrt2$, and the
+populations of $\ket\psi$ are $p_{00}=\tfrac12$, $p_{10}=0$ and $p_{\alpha1}=p_{\alpha2}=\tfrac18$.
+Equal weights on $\ket{\phib0\beta}$ and $\ket{\phib1\beta}$ add up to an incoherent mixture,
+so
+\begin{multline}\label{eq:sigma23}
+\PiB(\ketbra\psi\psi)=\tfrac12\ketbra{\phib00}{\phib00}\\
++\tfrac18\bigl(\ketbra{01}{01}+\ketbra{12}{12}+\ketbra{02}{02}+\ketbra{10}{10}\bigr).
+\end{multline}
+Partial transposition on $A$ moves the coherence $\tfrac14\ketbra{00}{11}$ to
+$\tfrac14\ketbra{10}{01}$, and on $\spn\{\ket{01},\ket{10}\}$ the partial transpose becomes
+\begin{equation}
+\frac18\begin{pmatrix}1&2\\2&1\end{pmatrix},\qquad\text{with eigenvalues }\tfrac38,\ -\tfrac18 .
+\end{equation}
+A pure product state is therefore mapped to an NPT state~\cite{Peres96}.
+
+\paragraph*{General dimensions.}
+
+\begin{theorem}\label{thm:neg}
+Let $2\le\dA<\dB$, $\ket a=(\ket0+\ket1)/\sqrt2\in\mathbb{C}^{\dA}$,
+$\ket b=(\ket0+\ket1)/\sqrt2\in\mathbb{C}^{\dB}$, and
+$\rho_\star=\ketbra aa\otimes\ketbra bb$. Then $\PiB(\rho_\star)^{T_A}$ has exactly one
+negative eigenvalue,
+\begin{equation}\label{eq:lmin}
+\lambda_{\min}=-\frac{1}{4\dA},\qquad
+\ket v=\frac{\ket{\dA-1,0}-\ket{0,\dA-1}}{\sqrt2}.
+\end{equation}
+Moreover, $\bra v[(1-q)\rho_\star+q\PiB(\rho_\star)]^{T_A}\ket v=-q/(4\dA)$, so the map on
+the right-hand side of \cite[Eq.~(20)]{MWKB24} is entangling for every $q\in(0,1]$.
+\end{theorem}
+
+\begin{proof}
+The four product vectors in $\rho_\star$ lie in $V_0$ ($\ket{0,0},\ket{1,1}$), $V_1$
+($\ket{0,1}$) and $V_{\dB-1}$ ($\ket{1,0}$), which are distinct since $\dB\ge3$. Hence
+$\cP(\rho_\star)=\tfrac14(\ket{00}+\ket{11})(\bra{00}+\bra{11})
++\tfrac14\ketbra{01}{01}+\tfrac14\ketbra{10}{10}$. The average $\cC$ replaces each
+$\ketbra{i,i\oplus\beta}{i',i'\oplus\beta}$ by the mean of its $\dA$ cyclic translates in
+$V_\beta$. With $k^+=(k+1)\bmod\dA$ this gives
+\begin{multline*}
+\PiB(\rho_\star)^{T_A}=\frac{1}{4\dA}\Bigl[2P_0+P_1+P_{\dB-1}\\
++\sum_{k=0}^{\dA-1}\bigl(\ketbra{k,k^+}{k^+,k}+\mathrm{h.c.}\bigr)\Bigr],
+\end{multline*}
+where we used $\ketbra{k^+,k^+}{k,k}^{T_A}=\ketbra{k,k^+}{k^+,k}$. For $k\le\dA-2$ the
+coupled vectors $\ket{k,k+1}\in V_1$ and $\ket{k+1,k}\in V_{\dB-1}$ both carry diagonal
+weight $1/(4\dA)$, giving positive semidefinite blocks
+$(4\dA)^{-1}\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)$. The wrap-around term
+$k=\dA-1$ couples $\ket{\dA-1,0}\in V_{\dB-\dA+1}$ with $\ket{0,\dA-1}\in V_{\dA-1}$. If
+$\dA\ge3$, these blocks differ from $V_0,V_1,V_{\dB-1}$, the two vectors carry no diagonal
+weight, and the block $(4\dA)^{-1}\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$
+has the single negative eigenvalue $-1/(4\dA)$. If $\dA=2$, both terms $k=0,1$ couple
+$\ket{01}$ and $\ket{10}$, giving $\tfrac18\bigl(\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\bigr)$
+as in the $2\times3$ case. The rest is diagonal and non-negative. Finally,
+$\rho_\star^{T_A}=\rho_\star$ and $\braket{v}{a,b}=0$, which gives the statement for
+$q<1$.
+\end{proof}
+
+The mechanism is shown in Fig.~\ref{fig:mech}. For $\dA=\dB$ the wrap-around vectors
+$\ket{\dA-1,0}$ and $\ket{0,\dA-1}$ lie in $V_1$ and $V_{\dB-1}$, the corresponding block is
+$(4\dA)^{-1}\bigl(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\bigr)\ge0$, and the output is
+PPT, as it must be. For $\dA<\dB$ the block structure has period $\dB$ while the
+symmetrization $\cC$ has period $\dA$, and the coherence created at the boundary is not
+compensated.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_mechanism.pdf}
+\caption{Diagonal weights of $\PiB(\rho_\star)$ in units of $1/(4\dA)$ on the product basis
+$\ket{i,j}$, and the pairs of vectors coupled by the off-diagonal entries of its partial
+transpose. (a)~$\dA=\dB=3$: every coupled pair sits on populated vectors, and the partial
+transpose is positive semidefinite. (b)~$\dA=3$, $\dB=5$: the wrap-around pair
+$\ket{2,0}$, $\ket{0,2}$ sits on empty vectors, which produces the eigenvalue $-1/(4\dA)$
+of Theorem~\ref{thm:neg}.}
+\label{fig:mech}
+\end{figure*}
+
+\section{No local operation can replace the Bell projection}
+
+One might hope to repair Proposition~1 of Ref.~\cite{MWKB24} by a different choice of local
+operations. This is impossible.
+
+\begin{proposition}\label{prop:unique}
+Let $\{\ket{e_k}\}$ be an orthonormal basis, $\phi_k=\ketbra{e_k}{e_k}$, and let $\Lambda$
+be a positive trace-preserving map such that every output $\Lambda(\rho)$ is diagonal in
+this basis and $\Lambda(\phi_k)=\phi_k$ for all $k$. Then
+$\Lambda(\rho)=\sum_k\phi_k\rho\phi_k$.
+\end{proposition}
+
+\begin{proof}
+Write $\Lambda(\rho)=\sum_k\tr(A_k\rho)\phi_k$ with $A_k=\Lambda^\dagger(\phi_k)$. Since
+$\Lambda^\dagger$ is positive and unital, $0\le A_k\le\id$. The condition
+$\Lambda(\phi_l)=\phi_l$ gives $\bra{e_l}A_k\ket{e_l}=\delta_{kl}$, so
+$\bra{e_k}(\id-A_k)\ket{e_k}=0$ with $\id-A_k\ge0$, whence $A_k\ket{e_k}=\ket{e_k}$; likewise
+$A_k\ket{e_l}=0$ for $l\neq k$. Thus $A_k=\phi_k$.
+\end{proof}
+
+Hence $\PiB$ is the only positive trace-preserving map that outputs Bell-diagonal states and
+fixes the Bell states. Combining this with Theorem~\ref{thm:neg}, we obtain the following.
+
+\begin{theorem}\label{thm:nogo}
+Let $2\le\dA<\dB$. No channel that maps every state to a Bell-diagonal state and fixes the
+Bell states is separability preserving or PPT preserving; in particular, no LOCC channel,
+no separable channel, and no mixture of local unitaries has this property. Moreover, every
+channel $\Lambda$ that maps product states to PPT states satisfies
+$\|\Lambda-\PiB\|_\diamond\ge\|\Lambda(\rho_\star)-\PiB(\rho_\star)\|_1\ge1/(4\dA)$.
+\end{theorem}
+
+\begin{proof}
+The first statement follows from Proposition~\ref{prop:unique} and Theorem~\ref{thm:neg}.
+For the bound, let $\tau=\Lambda(\rho_\star)$ and $\sigma=\PiB(\rho_\star)$. With $\ket v$
+from \eqref{eq:lmin}, $1/(4\dA)\le\bra v(\tau-\sigma)^{T_A}\ket v
+\le\|(\tau-\sigma)^{T_A}\|_2=\|\tau-\sigma\|_2\le\|\tau-\sigma\|_1$.
+\end{proof}
+
+What can be done locally is the block dephasing $\cP$, which is a mixture of the local
+unitaries $D^\nu$ and fixes every Bell-diagonal state; in fact, one can show that the
+powers of $D$ are, up to phases, the only product unitaries that leave all Bell projectors
+invariant when $\dA<\dB$~\cite{code}. The missing step from $\cP$ to $\PiB$ is the average
+over the nonlocal unitary $C$. We note that Theorem~\ref{thm:nogo} concerns the specific
+basis \eqref{eq:bell}: if $\dA$ divides $\dB$, a different basis of maximally entangled
+states, $\ket{\phi^{\alpha\beta}_{\dA}}\otimes\ket{k}$ with
+$\mathbb{C}^{\dB}=\mathbb{C}^{\dA}\otimes\mathbb{C}^{\dB/\dA}$, does admit an LOCC twirl.
+
+\section{Consequences for \texorpdfstring{Ref.~\cite{MWKB24}}{Ref. [1]}}
+
+\paragraph*{Statements that need correction for $\dA<\dB$.}
+(1)~The expansion \cite[Eq.~(17)]{MWKB24} must use $C^\mu D^\nu$ instead of $T(\mu,\nu)$
+(Sec.~II); (2)~the commutation relation \cite[Eq.~(21)]{MWKB24} holds only up to the factor in
+Eq.~\eqref{eq:mismatch}; (3)~Proposition~1 and \cite[Eq.~(20)]{MWKB24} do not hold: the maps $\Phi_q$
+are non-entangling but do not project onto the Bell-diagonal states, and the maps
+$(1-q)\,\mathrm{id}+q\PiB$ are entangling for all $q\in(0,1]$. The statement that the
+corresponding result for $\dA=\dB$~\cite{PH24} ``also holds if $\dA<\dB$'' does not hold,
+and by Theorem~\ref{thm:nogo} it cannot be repaired by other local operations.
+
+(4)~In the $2\times3$ example \cite[Eqs.~(22)--(24)]{MWKB24}, the displayed state
+$\cos^2(\theta\pi/2)\ketbra{\phib00}{\phib00}+\sin^2(\theta\pi/2)\ketbra{\phib10}{\phib10}$
+is $\PiB(\ketbra{\phi_\theta}{\phi_\theta})$ for
+$\ket{\phi_\theta}=(\ket{00}+e^{\mathrm{i}\theta\pi}\ket{11})/\sqrt2$, not
+$\Phi_1(\ketbra{\phi_\theta}{\phi_\theta})$. The output of the channel $\Phi_1$ is
+$\tfrac12\ketbra{\phi_\theta}{\phi_\theta}+\tfrac12S\ketbra{\phi_\theta}{\phi_\theta}S^\dagger$,
+whose partial transpose has smallest eigenvalue $-\sqrt2/4$ for every $\theta$. The
+conclusion of Ref.~\cite{MWKB24} that $\ket{\phi_\theta}$ is entangled for
+$\theta\neq1/2$ is true, as $\ket{\phi_\theta}$ has Schmidt rank two, but it does not follow
+from the entanglement of $\PiB(\ketbra{\phi_\theta}{\phi_\theta})$, since $\PiB$ is
+entangling. At $\theta=1/2$, $\PiB$ maps the entangled $\ket{\phi_\theta}$ to the separable
+state $\tfrac12(\ketbra{00}{00}+\ketbra{11}{11})$, so in unequal dimensions $\PiB$ can both
+create and destroy entanglement. (5)~The noise-robustness analysis of the family
+$\rho_\theta$ in Sec.~V of Ref.~\cite{MWKB24} remains meaningful as a statement about this
+family of Bell-diagonal states, which should be defined directly rather than as the output
+of a local dephasing channel.
+
+\paragraph*{Statements that are unaffected.}
+For $\dA=\dB$ Proposition~1 is correct, since then $C=S$. The bound entangled states of
+unequal local dimensions \cite[Eqs.~(38), (39)]{MWKB24} are defined directly in the Bell basis, and
+their properties follow from the PPT and realignment criteria, which hold for arbitrary
+states; we independently confirm that both states are PPT and have realignment value
+$5.4526>\sqrt{24}$, in agreement with \cite[Eq.~(40)]{MWKB24}. We also reproduce the exhaustive search
+over dichotomous Bell-diagonal states (no PPT entangled state detected by realignment in
+$2\times3$, $2\times4$, $2\times5$; exactly two classes in $3\times4$), the noise threshold
+$0.1295$ for $\rho_1$, and the correlation-matrix moduli of \cite[Eq.~(67)]{MWKB24}. The generalized
+criterion of Sarbicki, Scala, and Chru\'sci\'nski~\cite{SSC20} and the witness construction
+of Secs.~IV and V of Ref.~\cite{MWKB24} do not use Proposition~1.
+
+\section{Conclusion}
+
+In unequal local dimensions, the generalized Bell basis keeps the abelian symmetry group
+$\mathbb{Z}_{\dA}\times\mathbb{Z}_{\dB}$ generated by $C$ and $D$, but only $D$ is local.
+Consequently, the projection onto the Bell basis is entangling and cannot be implemented by
+LOCC, contrary to Proposition~1 of Ref.~\cite{MWKB24}. The inference ``$\PiB(\rho)$ entangled
+$\Rightarrow$ $\rho$ entangled'' is therefore invalid for $\dA<\dB$, and the separability
+problem for arbitrary states cannot be reduced to that of Bell-diagonal states by this
+route. The bound entangled states and witnesses, which are the main results of
+Ref.~\cite{MWKB24}, remain correct.
+
+\section*{Data availability}
+A deterministic Python script that verifies every formula and number in this Comment,
+including the eigenvalue $-1/(4\dA)$ in exact rational arithmetic for all
+$2\le\dA<\dB\le9$ ($\dA\le7$), is available in Ref.~\cite{code}.
+
+\section*{Acknowledgments}
+The AI tools Claude (Anthropic) and Gemini (Google) were used, under the author's direction,
+to assist with English writing, \LaTeX{} typesetting, cross-checking of derivations, and the
+writing of the verification script. All results were checked by the author, who takes full
+responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{MWKB24} J.~Moerland, N.~Wyderka, H.~Kampermann, and D.~Bru\ss{},
+Bound entangled Bell diagonal states of unequal local dimensions, and their witnesses,
+\href{https://doi.org/10.1103/PhysRevA.109.012217}{Phys.\ Rev.\ A \textbf{109}, 012217 (2024)}.
+
+\bibitem{BDSW96} C.~H.~Bennett, D.~P.~DiVincenzo, J.~A.~Smolin, and W.~K.~Wootters,
+Mixed-state entanglement and quantum error correction,
+Phys.\ Rev.\ A \textbf{54}, 3824 (1996).
+
+\bibitem{PH24} C.~Popp and B.~C.~Hiesmayr,
+Special features of the Weyl--Heisenberg Bell basis imply unusual entanglement structure
+of Bell-diagonal states, New J.\ Phys.\ \textbf{26}, 013039 (2024).
+
+\bibitem{code} R.~Chen, verification code and data,
+\url{https://github.com/Ruqing1963/unequal-dimension-bell-projection};
+archived at Zenodo, \href{https://doi.org/10.5281/zenodo.24808241}{doi:10.5281/zenodo.24808241}.
+
+\bibitem{Peres96} A.~Peres, Separability criterion for density matrices,
+Phys.\ Rev.\ Lett.\ \textbf{77}, 1413 (1996).
+
+\bibitem{SSC20} G.~Sarbicki, G.~Scala, and D.~Chru\'sci\'nski,
+Family of multipartite separability criteria based on a correlation tensor,
+Phys.\ Rev.\ A \textbf{101}, 012341 (2020).
+
+\end{thebibliography}
+
+\end{document}
